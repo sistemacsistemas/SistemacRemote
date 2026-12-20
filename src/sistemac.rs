@@ -28,4 +28,9 @@ pub fn apply() {
     ] {
         settings.insert(k.to_owned(), v.to_owned());
     }
+    drop(settings);
+    config::BUILTIN_SETTINGS
+        .write()
+        .unwrap()
+        .insert(keys::OPTION_HIDE_SERVER_SETTINGS.to_owned(), "Y".to_owned());
 }

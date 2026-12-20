@@ -80,11 +80,12 @@ o comportamento de qualquer cliente personalizado do RustDesk, e traz:
 Esses 19 pontos (`grep -rn is_custom_client`) serão revisados um a um antes do
 primeiro build de teste.
 
-### Opcional: esconder a tela de servidor
+### Tela de servidor escondida (decidido)
 
-Com `hide-server-settings = Y` e `hide-network-settings = Y` (mesmo
-`OVERWRITE_SETTINGS`), o técnico/cliente não vê nem a tela de servidor ID/relay.
-**Decisão sua** (ver perguntas no fim).
+`src/sistemac.rs` liga `hide-server-settings = Y` em `BUILTIN_SETTINGS`: some o
+item "Servidor ID/Relay" da aba Rede. Proxy e WebSocket continuam visíveis
+(clientes atrás de proxy corporativo precisam). Para voltar a mostrar, basta
+remover essa linha e gerar novo build.
 
 ---
 
@@ -370,7 +371,7 @@ programa do Orbit instalado nas máquinas dos clientes.
    IP `129.212.134.64` (decidido). Chave pública do servidor:
    `Lss7y8O+PDJNhSlqnlNTF2HpI+o+vzQlTQy9fftwqsQ=`.
 2. **Logo e cores**: arquivo do logo (SVG de preferência) e as cores em hex.
-3. **Travar ou não as configurações de rede**: esconder a tela de servidor
+3. ~~**Travar ou não as configurações de rede**~~ esconder a tela de servidor (decidido)
    (recomendado para clientes finais) ou só pré-preencher?
 4. **Razão social e links**: nome jurídico para o copyright, URL do site e da
    política de privacidade.
