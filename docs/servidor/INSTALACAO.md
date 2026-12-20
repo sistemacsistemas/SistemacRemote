@@ -64,6 +64,32 @@ docker compose up -d
 docker compose ps
 ```
 
+## 5b. Fazer o droplet responder pelo Reserved IP (obrigatório)
+
+Sem isto o cliente fica em **"Não está pronto"**: o Reserved IP só recebe, e
+as respostas UDP do `hbbs` saem pelo IP próprio do droplet, que o roteador do
+cliente descarta. A saída tem que passar pelo gateway do *anchor IP*:
+
+```bash
+curl -s http://169.254.169.254/metadata/v1/interfaces/public/0/anchor_ipv4/gateway
+# ex.: 10.17.0.1
+
+# testar com desfazer automático em 2 minutos
+systemd-run --unit=route-rollback --on-active=120 \
+  /usr/sbin/ip route replace default via <gateway-atual> dev eth0 proto static
+ip route replace default via <anchor-gateway> dev eth0
+curl -s https://api.ipify.org   # tem que mostrar o Reserved IP
+
+# deu certo: cancelar o desfazer e gravar
+systemctl stop route-rollback.timer
+printf "network: {config: disabled}\n" > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+# em /etc/netplan/50-cloud-init.yaml, trocar o "via:" da rota 0.0.0.0/0 pelo anchor gateway
+netplan generate
+```
+
+No droplet atual (20/12/2026): anchor IP `10.17.0.6`, anchor gateway
+`10.17.0.1`; backup do netplan original em `/root/50-cloud-init.yaml.bak`.
+
 ## 6. Pegar a chave pública
 
 ```bash
