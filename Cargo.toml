@@ -270,7 +270,7 @@ webrtc-util = { git = "https://github.com/rustdesk-org/webrtc", rev = "e4e17990e
 webrtc-sctp = { git = "https://github.com/rustdesk-org/webrtc", rev = "e4e17990ea8342192d7164d3a8cadc48ef083d5b" }
 
 [package.metadata.winres]
-LegalCopyright = "Copyright © 2026 Sistemac Sistemas. Baseado no RustDesk, Copyright © Purslane Tech Pte. Ltd. GNU AGPL-3.0."
+LegalCopyright = "Copyright © 2026 Sistemac Sistemas LTDA. Baseado no RustDesk, Copyright © Purslane Tech Pte. Ltd. GNU AGPL-3.0."
 ProductName = "SistemacRemote"
 FileDescription = "SistemacRemote - Acesso Remoto"
 OriginalFilename = "rustdesk.exe"

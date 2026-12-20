@@ -259,9 +259,9 @@ de `class _About`):
 
 | Item | Valor atual |
 |------|-------------|
-| Titular do copyright | `Sistemac Sistemas` (provisório: trocar pela razão social) |
+| Titular do copyright | `Sistemac Sistemas LTDA` |
 | Link "Código-fonte (GNU AGPL-3.0)" | `https://github.com/sistemacsistemas/SistemacRemote` |
-| Link "Website" | vazio = escondido, até ter a URL |
+| Link "Website" | `https://www.sistemacsistemas.com.br` |
 | Link "Declaração de privacidade" | vazio = escondido, até ter a URL (a do RustDesk fala do serviço deles, não do nosso) |
 | Slogan | "Conexão remota segura e rápida" |
 
@@ -303,7 +303,7 @@ Saídas:
 
 * `sistemacremote-<versão>-install.exe` — instalador/portátil (o mesmo exe
   roda sem instalar ou oferece "Instalar");
-* MSI (`res/msi/`) opcional, útil se forem instalar por GPO em clientes.
+* `sistemacremote-<versão>-x64.msi` — gerado no mesmo workflow; instala como `C:\Program Files\SistemacRemote\SistemacRemote.exe`, aceita `msiexec /i ... /qn` para instalar sem perguntas em várias máquinas (GPO, Intune). A tela de licença do MSI usa `res/msi/sistemac/License.rtf` (aviso AGPL), no lugar do texto de privacidade da RustDesk.
 
 **Assinatura de código:** sem certificado, o Windows SmartScreen mostra
 "Editor desconhecido" na primeira execução. Um certificado de assinatura

@@ -2608,9 +2608,9 @@ class __PrinterState extends State<_Printer> {
   }
 }
 
-const _kSistemacCopyrightHolder = 'Sistemac Sistemas';
+const _kSistemacCopyrightHolder = 'Sistemac Sistemas LTDA';
 const _kSistemacSourceUrl = 'https://github.com/sistemacsistemas/SistemacRemote';
-const _kSistemacWebsiteUrl = '';
+const _kSistemacWebsiteUrl = 'https://www.sistemacsistemas.com.br';
 const _kSistemacPrivacyUrl = '';
 
 class _About extends StatefulWidget {

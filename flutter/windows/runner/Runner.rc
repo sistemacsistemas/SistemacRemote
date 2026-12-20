@@ -89,11 +89,11 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Sistemac Sistemas" "\0"
+            VALUE "CompanyName", "Sistemac Sistemas LTDA" "\0"
             VALUE "FileDescription", "SistemacRemote - Acesso Remoto" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "rustdesk" "\0"
-            VALUE "LegalCopyright", "Copyright © 2026 Sistemac Sistemas. Baseado no RustDesk, Copyright © Purslane Tech Pte. Ltd. GNU AGPL-3.0." "\0"
+            VALUE "LegalCopyright", "Copyright © 2026 Sistemac Sistemas LTDA. Baseado no RustDesk, Copyright © Purslane Tech Pte. Ltd. GNU AGPL-3.0." "\0"
             VALUE "OriginalFilename", "rustdesk.exe" "\0"
             VALUE "ProductName", "SistemacRemote" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
