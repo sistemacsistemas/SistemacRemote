@@ -253,6 +253,24 @@ classe `_About`, ~linha 2640):
 
 * `Cargo.toml` e `Runner.rc` (`LegalCopyright`): mesma ideia, em uma linha.
 
+**Aplicado** (`desktop_setting_page.dart`, constantes `_kSistemac*` logo acima
+de `class _About`):
+
+| Item | Valor atual |
+|------|-------------|
+| Titular do copyright | `Sistemac Sistemas` (provisório: trocar pela razão social) |
+| Link "Código-fonte (GNU AGPL-3.0)" | `https://github.com/sistemacsistemas/SistemacRemote` |
+| Link "Website" | vazio = escondido, até ter a URL |
+| Link "Declaração de privacidade" | vazio = escondido, até ter a URL (a do RustDesk fala do serviço deles, não do nosso) |
+| Slogan | "Conexão remota segura e rápida" |
+
+Metadados do executável (`Runner.rc`, `Cargo.toml`, `libs/portable/Cargo.toml`):
+ProductName `SistemacRemote`, FileDescription `SistemacRemote - Acesso Remoto`,
+CompanyName `Sistemac Sistemas`, LegalCopyright com Sistemac + RustDesk + AGPL.
+
+Mantido de propósito: o "Powered by RustDesk" pequeno na tela inicial
+(atribuição) e o arquivo `LICENCE`.
+
 O equivalente no Android/iOS (`flutter/lib/mobile/pages/settings_page.dart`)
 fica para quando formos gerar essas versões.
 
