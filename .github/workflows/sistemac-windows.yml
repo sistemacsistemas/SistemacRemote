@@ -176,13 +176,18 @@ jobs:
           name: topmostwindow-artifacts-x64
           path: "./rustdesk"
 
+      # O empacotador e o MSI acham o app pelo nome do executável; o portátil extrai
+      # para %LOCALAPPDATA%\sistemacremote em vez de %LOCALAPPDATA%\rustdesk.
+      - name: Rename app executable
+        run: Rename-Item ./rustdesk/rustdesk.exe SistemacRemote.exe
+
       - name: Build self-extracted executable
         shell: bash
         run: |
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/SistemacRemote.exe
           popd
           mkdir -p ./output
           mv ./target/release/rustdesk-portable-packer.exe ./output/sistemacremote-${{ env.VERSION }}-x64.exe
@@ -203,7 +208,6 @@ jobs:
       - name: Build MSI
         run: |
           Copy-Item -Recurse ./rustdesk ./sistemacremote-msi
-          Rename-Item ./sistemacremote-msi/rustdesk.exe SistemacRemote.exe
           pushd ./res/msi
           python preprocess.py --arp -d ../../sistemacremote-msi --app-name SistemacRemote -m "Sistemac Sistemas LTDA"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
