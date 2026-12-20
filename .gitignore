@@ -63,3 +63,5 @@ flutter/web/
 flutter/*.sh
 # SistemacRemote: imagens da marca
 !imagens/**
+!flutter/assets/icon.png
+!flutter/assets/logo.png

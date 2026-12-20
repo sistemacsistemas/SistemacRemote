@@ -196,6 +196,28 @@ Cores tiradas do logo (a confirmar com os valores exatos da marca):
 * azul-ciano (secundária, sinal Wi-Fi): aprox. `#2AA9F2`
 * fundo azul-marinho: aprox. `#0B1626`
 
+Aplicado:
+
+| Constante | Novo valor | Motivo |
+|-----------|------------|--------|
+| `MyTheme.accent` (+50/80) | `#0077C8` | azul do logo escurecido: texto branco legível (contraste ~4,8:1) |
+| `MyTheme.button` | `#1E90E0` | mesmo azul, tom de botão |
+| Faixa da tela Sobre | `#0B1626` | fundo do logo |
+| Slogan na faixa Sobre | `#9BE31E` | verde do logo; só sobre fundo escuro (em branco não dá leitura) |
+
+### Ícones gerados
+
+Gerados de `imagens/logo.png` (recortado até o desenho, sem o halo escuro):
+`res/icon.ico`, `res/tray-icon.ico`, `res/icon.png`, `res/32x32.png`,
+`res/64x64.png`, `res/128x128.png`, `res/128x128@2x.png`,
+`flutter/windows/runner/resources/app_icon.ico`, e os arquivos opcionais de
+cliente personalizado que o RustDesk já procura: `flutter/assets/icon.ico`
+(atalhos), `flutter/assets/icon.png` (ícone no app e bandeja) e
+`flutter/assets/logo.png` (banner 360×120 no topo da tela inicial).
+
+Não trocados (fora do Windows): `res/mac-icon.png`, `res/mac-tray-*`,
+`res/scalable.svg`, `res/logo.svg`, `flutter/assets/icon.svg`.
+
 ---
 
 ## 4. Licença (AGPL-3.0) e tela "Sobre"
@@ -286,7 +308,44 @@ Cada etapa vira um commit separado.
 
 ---
 
-## 7. Decisões que dependem de você
+## 7. Integração com o Sistemac Orbit (proposta)
+
+O Orbit é um site (web) onde os clientes abrem chamados de suporte. Não há
+programa do Orbit instalado nas máquinas dos clientes.
+
+### Fluxo
+
+1. **Cliente abre o chamado já com o ID.** Botão novo "Abrir chamado" na
+   tela inicial do SistemacRemote, que abre no navegador
+   `https://<orbit>/chamados/novo?remote_id=<ID>`. O Orbit preenche o campo
+   ID sozinho. (Sem o botão, o cliente digita o ID num campo do formulário.)
+2. **Orbit guarda o ID** na ficha do cliente/equipamento, para os próximos
+   chamados.
+3. **Técnico clica em "Acessar"** no chamado. É um link
+   `sistemacremote://connection/new/<ID>`; o navegador pergunta uma vez
+   "Abrir SistemacRemote?" e o app conecta direto naquele ID.
+4. **Cliente clica em "Aceitar"** na janela que aparece na máquina dele.
+5. Opcional: o Orbit registra no chamado data/hora e técnico do acesso.
+
+### Regras
+
+* **Nunca** passar senha na URL (fica no histórico do navegador e em logs). O
+  ID pode ir, a senha não.
+* Senhas permanentes, se o Orbit guardar, ficam criptografadas e visíveis só
+  para técnicos com permissão. Preferir "Aceitar" do cliente.
+* O técnico precisa do SistemacRemote **instalado** (a instalação registra o
+  protocolo `sistemacremote://`).
+* Licença: Orbit e SistemacRemote só conversam por link/URL e linha de
+  comando. O Orbit continua fechado; nenhum código do RustDesk vai para ele.
+
+### O que muda em cada lado
+
+| Lado | Mudança |
+|------|---------|
+| SistemacRemote | botão "Abrir chamado" (URL do Orbit embutida em `src/sistemac.rs`) — pequeno, fase posterior à marca |
+| Orbit | campo `remote_id` no chamado e na ficha do cliente; aceitar `?remote_id=` no formulário; botão "Acessar" com o link `sistemacremote://` |
+
+## 8. Decisões que dependem de você
 
 1. **Endereço do servidor**: ~~qual VPS/provedor~~ droplet novo na
    DigitalOcean (decidido); **sem domínio**, cliente aponta para o Reserved
