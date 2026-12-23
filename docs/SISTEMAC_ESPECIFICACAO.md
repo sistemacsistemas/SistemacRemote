@@ -377,3 +377,41 @@ programa do Orbit instalado nas máquinas dos clientes.
    política de privacidade.
 5. **Build no GitHub Actions**: ok usar os Actions do fork público?
 6. **Nomes internos**: tudo bem manter `rustdesk.exe` por dentro na fase 1?
+
+---
+
+## 9. Confirmação do acesso pelo cliente (proposta)
+
+### Como é hoje
+
+O modo de aprovação não está definido, então vale "ambos": entra quem tem a
+senha **ou** quem for aceito na janela da máquina remota.
+
+* Técnico **com a senha**: entra direto. O cliente só recebe um aviso, que se
+  minimiza em 3 segundos. Não há pergunta.
+* Técnico **sem a senha**: a janela com "Aceitar" / "Cancelar" deve abrir no
+  canto superior direito do cliente. O técnico vê o pedido de senha ao mesmo
+  tempo, o que dá a impressão de que a senha é obrigatória.
+
+### Proposta
+
+1. **Padrão "aceitar por clique"** (`approve-mode = click`), em
+   `src/sistemac.rs`, via `DEFAULT_SETTINGS`:
+   * toda conexão espera o cliente clicar em "Aceitar";
+   * o técnico vê "Aguarde enquanto o cliente remoto aceita", sem pedir senha;
+   * a senha de uso único deixa de ser usada na tela inicial.
+2. **Exceção para acesso sem ninguém na máquina** (servidores): em
+   Configurações → Segurança, trocar para "senha" ou "ambos". Por isso é
+   padrão (`DEFAULT_SETTINGS`) e não trava (`OVERWRITE_SETTINGS`).
+3. Sem mudança no protocolo: a decisão é da máquina acessada. Só as máquinas
+   com a versão nova passam a exigir o clique.
+
+### Pendente: janela que pode não ter aberto
+
+No teste de 21/12/2026 (ID 493503005), duas tentativas sem login caíram após
+13 s e 28 s com a conexão cortada pelo lado remoto, sem motivo. Clicar em
+"Cancelar" envia um motivo; falha da janela de confirmação, ou o programa
+sendo fechado, não. Com o modo "clique" essa janela passa a ser a única
+entrada, então a causa precisa ser confirmada **antes** de publicar, no log da
+máquina acessada: `%APPDATA%\SistemacRemote\log\` (procurar
+`Connection closed` e `connection manager`).
