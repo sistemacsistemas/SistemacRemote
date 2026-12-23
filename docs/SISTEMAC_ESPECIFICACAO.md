@@ -407,7 +407,10 @@ Mesmo comportamento do AnyDesk:
   use-permanent-password`, via `DEFAULT_SETTINGS` (é padrão, não trava; pode
   ser mudado em Configurações → Segurança). O `approve-mode` fica sem valor,
   que já significa "senha ou clique".
-* A senha de uso único deixa de valer.
+* A senha de uso único deixa de valer. A tela inicial esconde esse campo e
+  mostra "Informe este ID ao suporte e clique em Aceitar quando a janela
+  aparecer." Se alguém reativar a senha de uso único nas configurações, o
+  campo e o texto originais voltam.
 * Senha fixa: Configurações → Segurança → "Configurar senha permanente". Forte
   e diferente em cada máquina. Para acesso sem ninguém, o programa precisa
   estar **instalado**.

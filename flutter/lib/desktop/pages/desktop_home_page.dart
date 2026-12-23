@@ -283,6 +283,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         value: gFFI.serverModel,
         child: Consumer<ServerModel>(
           builder: (context, model, child) {
+            if (model.verificationMethod == kUsePermanentPassword) {
+              return const Offstage();
+            }
             return buildPasswordBoard2(context, model);
           },
         ));
@@ -411,10 +414,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             height: 10.0,
           ),
           if (!isOutgoingOnly)
-            Text(
-              translate("desk_tip"),
-              overflow: TextOverflow.clip,
-              style: Theme.of(context).textTheme.bodySmall,
+            Consumer<ServerModel>(
+              builder: (context, model, child) => Text(
+                model.verificationMethod == kUsePermanentPassword
+                    ? 'Informe este ID ao suporte e clique em Aceitar quando a janela aparecer.'
+                    : translate("desk_tip"),
+                overflow: TextOverflow.clip,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ),
           if (isOutgoingOnly)
             Text(
