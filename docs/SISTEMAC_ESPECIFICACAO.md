@@ -380,9 +380,9 @@ programa do Orbit instalado nas máquinas dos clientes.
 
 ---
 
-## 9. Confirmação do acesso pelo cliente (proposta)
+## 9. Confirmação do acesso pelo cliente
 
-### Como é hoje
+### Como era (até o build nº 4)
 
 O modo de aprovação não está definido, então vale "ambos": entra quem tem a
 senha **ou** quem for aceito na janela da máquina remota.
@@ -393,25 +393,33 @@ senha **ou** quem for aceito na janela da máquina remota.
   canto superior direito do cliente. O técnico vê o pedido de senha ao mesmo
   tempo, o que dá a impressão de que a senha é obrigatória.
 
-### Proposta
+### Decidido (23/12/2026)
 
-1. **Padrão "aceitar por clique"** (`approve-mode = click`), em
-   `src/sistemac.rs`, via `DEFAULT_SETTINGS`:
-   * toda conexão espera o cliente clicar em "Aceitar";
-   * o técnico vê "Aguarde enquanto o cliente remoto aceita", sem pedir senha;
-   * a senha de uso único deixa de ser usada na tela inicial.
-2. **Exceção para acesso sem ninguém na máquina** (servidores): em
-   Configurações → Segurança, trocar para "senha" ou "ambos". Por isso é
-   padrão (`DEFAULT_SETTINGS`) e não trava (`OVERWRITE_SETTINGS`).
-3. Sem mudança no protocolo: a decisão é da máquina acessada. Só as máquinas
-   com a versão nova passam a exigir o clique.
+Mesmo comportamento do AnyDesk:
+
+| Máquina acessada | O que acontece |
+|------------------|----------------|
+| sem senha fixa | só entra se a pessoa clicar em "Aceitar" |
+| com senha fixa, técnico digita a senha | entra direto, sem ninguém no PC |
+| com senha fixa, técnico sem a senha | só entra se a pessoa clicar em "Aceitar" |
+
+* Implementado em `src/sistemac.rs`: `verification-method =
+  use-permanent-password`, via `DEFAULT_SETTINGS` (é padrão, não trava; pode
+  ser mudado em Configurações → Segurança). O `approve-mode` fica sem valor,
+  que já significa "senha ou clique".
+* A senha de uso único deixa de valer.
+* Senha fixa: Configurações → Segurança → "Configurar senha permanente". Forte
+  e diferente em cada máquina. Para acesso sem ninguém, o programa precisa
+  estar **instalado**.
+* Sem mudança no protocolo: a decisão é da máquina acessada. Só as máquinas
+  com a versão nova passam a exigir o clique.
 
 ### Pendente: janela que pode não ter aberto
 
 No teste de 21/12/2026 (ID 493503005), duas tentativas sem login caíram após
 13 s e 28 s com a conexão cortada pelo lado remoto, sem motivo. Clicar em
 "Cancelar" envia um motivo; falha da janela de confirmação, ou o programa
-sendo fechado, não. Com o modo "clique" essa janela passa a ser a única
-entrada, então a causa precisa ser confirmada **antes** de publicar, no log da
+sendo fechado, não. Nas máquinas sem senha fixa essa janela passa a ser a
+única entrada, então a causa precisa ser confirmada **antes** de publicar, no log da
 máquina acessada: `%APPDATA%\SistemacRemote\log\` (procurar
 `Connection closed` e `connection manager`).

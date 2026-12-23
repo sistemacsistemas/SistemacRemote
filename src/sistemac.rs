@@ -29,6 +29,11 @@ pub fn apply() {
         settings.insert(k.to_owned(), v.to_owned());
     }
     drop(settings);
+    // Sem senha fixa na máquina, só entra quem for aceito na janela de confirmação.
+    config::DEFAULT_SETTINGS.write().unwrap().insert(
+        keys::OPTION_VERIFICATION_METHOD.to_owned(),
+        "use-permanent-password".to_owned(),
+    );
     config::BUILTIN_SETTINGS
         .write()
         .unwrap()
